@@ -33,11 +33,12 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/capsule_231x87.jpg?t=1787838689"
     },
     {
-      "id": "34de46f1-72af-46ed-8e1a-79f5651228a2",
-      "name": "Astro's Playroom",
+      "id": "fcb1d588-4724-4637-bd74-5b1af8b5a9ea",
+      "name": "Detroit: Become Human",
       "tier": "S",
-      "notes": "best use of the dualsense controllers till date",
-      "coverUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202502/1908/3d17c33239dab88c7e2f24af50140b3f6fa555e6030d5704.png"
+      "notes": "Absolute cinema, amount of choices with real consequences is crazy, can be slow at times like with the slow walking, but has such high stakes that it makes up for it. Chloe opening screen is love. Connor vs Marcus was peak cinema moment.",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/capsule_231x87.jpg?t=1667468479"
     },
     {
       "id": "38840bf7-340b-4cc3-921a-580fc7e840ba",
@@ -64,12 +65,11 @@
       "coverUrl": "https://image.api.playstation.com/gs2-sec/acpkgo/prod/CUSA01442_00/30/i_8d29bc9dc65290ef70267e306c51a79b541fe8c52b7532b4a58927fcbe302aa0/i/icon0.png"
     },
     {
-      "id": "fcb1d588-4724-4637-bd74-5b1af8b5a9ea",
-      "name": "Detroit: Become Human",
+      "id": "34de46f1-72af-46ed-8e1a-79f5651228a2",
+      "name": "Astro's Playroom",
       "tier": "S",
-      "notes": "Absolute cinema, amount of choices with real consequences is crazy, can be slow at times like with the slow walking, but has such high stakes that it makes up for it. Chloe opening screen is love. Connor vs Marcus was peak cinema moment.",
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/capsule_231x87.jpg?t=1667468479"
+      "notes": "best use of the dualsense controllers till date",
+      "coverUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202502/1908/3d17c33239dab88c7e2f24af50140b3f6fa555e6030d5704.png"
     },
     {
       "id": "7e29a8d6-036f-4a74-a5d7-5ebf48c01633",

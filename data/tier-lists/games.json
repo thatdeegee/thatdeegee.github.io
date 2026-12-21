@@ -7,6 +7,14 @@
       "notes": "here bcoz of mostly nostalgia I think (first full game i played), strong story, started my love of linear story games of this type with scavenging, combat/stealth gameplay",
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/capsule_231x87.jpg?t=1750959031"
+    },
+    {
+      "id": "f9fef4f9-2f91-4ab0-af64-5e1479c3b030",
+      "name": "The Last of Us Part II Remastered",
+      "tier": "A+",
+      "notes": "same as tlou1 but they kill joel",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2531310/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2531310/29904ca69ae022479d64207cc40ce549d0a68acb/capsule_231x87.jpg?t=1750959180"
     }
   ]
 }

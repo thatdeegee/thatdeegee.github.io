@@ -49,13 +49,13 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2215430/capsule_231x87.jpg?t=1763409398"
     },
     {
-      "id": "04bc5652-456c-4121-916e-56b184a444bb",
-      "name": "Untitled Goose Game",
+      "id": "b86b3393-9199-430f-b056-43be2069118b",
+      "name": "Life is Strange: Double Exposure",
       "tier": "B",
-      "notes": "puzzles were too difficult for me at that time lol, need to try again cuz its so hyped",
+      "notes": "too slow",
       "unfinished": true,
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/837470/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/837470/capsule_231x87.jpg?t=1699052664"
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1874000/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1874000/b225a16e4e2c4a9069fc87609fc34df9f65c7943/capsule_231x87.jpg?t=1796388019"
     },
     {
       "id": "0a50fb99-de2f-4a08-b0e0-12ad8e09f194",
@@ -130,13 +130,13 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2172010/capsule_231x87.jpg?t=1750959555"
     },
     {
-      "id": "b86b3393-9199-430f-b056-43be2069118b",
-      "name": "Life is Strange: Double Exposure",
+      "id": "04bc5652-456c-4121-916e-56b184a444bb",
+      "name": "Untitled Goose Game",
       "tier": "B",
-      "notes": "too slow",
+      "notes": "puzzles were too difficult for me at that time lol, need to try again cuz its so hyped",
       "unfinished": true,
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1874000/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1874000/b225a16e4e2c4a9069fc87609fc34df9f65c7943/capsule_231x87.jpg?t=1796388019"
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/837470/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/837470/capsule_231x87.jpg?t=1699052664"
     },
     {
       "id": "9243b24c-099b-452f-a721-682f0d44a5b9",

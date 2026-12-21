@@ -58,12 +58,11 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/837470/capsule_231x87.jpg?t=1699052664"
     },
     {
-      "id": "7695bbf5-9568-4f60-bd5d-9301c74e0457",
-      "name": "Marvels Spider-Man Remastered",
+      "id": "0a50fb99-de2f-4a08-b0e0-12ad8e09f194",
+      "name": "Life Is Strange",
       "tier": "A-",
-      "notes": "Solid game great swinging",
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/capsule_231x87.jpg?t=1787838689"
+      "notes": "slow start but the actions have consequences makes it worth it, crazy story and twists at the end",
+      "coverUrl": "https://image.api.playstation.com/gs2-sec/acpkgo/prod/CUSA01442_00/30/i_8d29bc9dc65290ef70267e306c51a79b541fe8c52b7532b4a58927fcbe302aa0/i/icon0.png"
     },
     {
       "id": "7cbfcf9e-0819-4d9a-92d4-a37b6cee480e",
@@ -82,11 +81,12 @@
       "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKpaFsjoBbL1-uvfx4zOnQUnmYSeOmswo6xFcq9X_4ig&s=10"
     },
     {
-      "id": "0a50fb99-de2f-4a08-b0e0-12ad8e09f194",
-      "name": "Life Is Strange",
+      "id": "a27f2b76-05b7-4b4f-a457-3250135a6c1d",
+      "name": "Split Fiction",
       "tier": "A-",
-      "notes": "slow start but the actions have consequences makes it worth it, crazy story and twists at the end",
-      "coverUrl": "https://image.api.playstation.com/gs2-sec/acpkgo/prod/CUSA01442_00/30/i_8d29bc9dc65290ef70267e306c51a79b541fe8c52b7532b4a58927fcbe302aa0/i/icon0.png"
+      "notes": "v fun to play, sometimes cool shit goes by too fast but makes it replayable i guess, story didn't make me feel anything",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/1988bcdc421d71cbe4c8c07940967e7a0cd752be/capsule_231x87.jpg?t=1763484567"
     },
     {
       "id": "102b3f10-7854-4cc4-aa11-f1d5514c9bb0",
@@ -97,12 +97,12 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/capsule_231x87.jpg?t=1785424558"
     },
     {
-      "id": "a27f2b76-05b7-4b4f-a457-3250135a6c1d",
-      "name": "Split Fiction",
+      "id": "32d81dd1-ae3b-412d-9ff8-3372998eb267",
+      "name": "A Plague Tale: Innocence",
       "tier": "A-",
-      "notes": "v fun to play, sometimes cool shit goes by too fast but makes it replayable i guess, story didn't make me feel anything",
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/1988bcdc421d71cbe4c8c07940967e7a0cd752be/capsule_231x87.jpg?t=1763484567"
+      "notes": "not enough combat options, sometimes tricky, couldn't finish in 1st go",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/capsule_231x87.jpg?t=1784712345"
     },
     {
       "id": "34de46f1-72af-46ed-8e1a-79f5651228a2",
@@ -112,12 +112,12 @@
       "coverUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202502/1908/3d17c33239dab88c7e2f24af50140b3f6fa555e6030d5704.png"
     },
     {
-      "id": "32d81dd1-ae3b-412d-9ff8-3372998eb267",
-      "name": "A Plague Tale: Innocence",
+      "id": "7695bbf5-9568-4f60-bd5d-9301c74e0457",
+      "name": "Marvels Spider-Man Remastered",
       "tier": "A-",
-      "notes": "not enough combat options, sometimes tricky, couldn't finish in 1st go",
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/capsule_231x87.jpg?t=1784712345"
+      "notes": "Solid game great swinging",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/capsule_231x87.jpg?t=1787838689"
     },
     {
       "id": "eb9fe2c2-ed9f-4a5c-9ff2-1473d5e61785",

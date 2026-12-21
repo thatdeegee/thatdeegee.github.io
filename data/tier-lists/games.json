@@ -70,6 +70,14 @@
       "notes": "Absolute cinema, amount of choices with real consequences is crazy, can be slow at times like with the slow walking, but has such high stakes that it makes up for it. Chloe opening screen is love. Connor vs Marcus was peak cinema moment.",
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/capsule_231x87.jpg?t=1667468479"
+    },
+    {
+      "id": "7e29a8d6-036f-4a74-a5d7-5ebf48c01633",
+      "name": "Astro's Bot",
+      "tier": "B+",
+      "notes": "Too long? same things repeated in diff environment, doesnt feel like an improvement over astro's playroom",
+      "unfinished": true,
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKpaFsjoBbL1-uvfx4zOnQUnmYSeOmswo6xFcq9X_4ig&s=10"
     }
   ]
 }

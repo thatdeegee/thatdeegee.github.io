@@ -127,6 +127,15 @@
       "unfinished": true,
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2172010/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2172010/capsule_231x87.jpg?t=1750959555"
+    },
+    {
+      "id": "b86b3393-9199-430f-b056-43be2069118b",
+      "name": "Life is Strange: Double Exposure",
+      "tier": "B",
+      "notes": "too slow",
+      "unfinished": true,
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1874000/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1874000/b225a16e4e2c4a9069fc87609fc34df9f65c7943/capsule_231x87.jpg?t=1796388019"
     }
   ]
 }

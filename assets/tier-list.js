@@ -12,6 +12,8 @@
   const rows = [...document.querySelectorAll('.rank-row')];
   const tiers = rows.map((row) => row.dataset.tier);
   const addButton = byId('add-game');
+  const orderButton = byId('edit-order');
+  const orderHint = byId('order-hint');
   const lockButton = byId('lock-list');
   const unlockCard = byId('unlock-card');
   const unlockForm = byId('unlock-form');
@@ -51,6 +53,9 @@
   let searchPending = false;
   let activeNoteCard = null;
   let noteHideTimer = null;
+  let addAfterUnlock = true;
+  let drag = null;
+  let suppressClick = null;
 
   if (github.passwordManagerAvailable) {
     byId('remember-option').hidden = false;
@@ -297,6 +302,7 @@
   }
 
   function showNote(card, game) {
+    if (drag?.active) return;
     hideNote();
     activeNoteCard = card;
     noteText.textContent = game.notes;
@@ -336,12 +342,126 @@
   window.addEventListener('scroll', positionNote, { passive: true });
   window.addEventListener('resize', positionNote);
 
+  // Keep the existing JSON order as the persistent order within each tier.
+  async function saveOrder(game, target, card, keyboard = false) {
+    if (!unlocked || saving || game.id === target.id || game.tier !== target.tier) return;
+    const tierEntries = games.filter((entry) => entry.tier === game.tier);
+    const from = tierEntries.findIndex((entry) => entry.id === game.id);
+    const to = tierEntries.findIndex((entry) => entry.id === target.id);
+    if (from < 0 || to < 0) return;
+    tierEntries.splice(from, 1);
+    tierEntries.splice(to, 0, game);
+    let index = 0;
+    const nextGames = games.map((entry) => entry.tier === game.tier ? tierEntries[index++] : entry);
+    setSaving(true);
+    status(boardStatus, 'Saving order…');
+    try {
+      await persistList(nextGames, 'Reorder ' + items + ' in ' + game.tier + ' tier');
+      renderBoard();
+      status(boardStatus, 'Order saved.');
+    } catch (error) {
+      if (error.code === 409 || error.code === 422) {
+        try {
+          await loadEditableList();
+          renderBoard();
+          status(boardStatus, 'The list changed elsewhere. Please try rearranging again.', true);
+        } catch { status(boardStatus, error.message, true); }
+      } else {
+        status(boardStatus, error.message, true);
+      }
+    } finally {
+      setSaving(false);
+      if (keyboard) {
+        const replacement = [...document.querySelectorAll('.game-card')].find((element) => element.dataset.entryId === game.id);
+        (replacement || card).focus();
+      }
+    }
+  }
+
+  function clearDropTarget() {
+    drag?.target?.classList.remove('drop-before', 'drop-after');
+    if (drag) drag.target = null;
+  }
+
+  function pointerMove(event) {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (!drag.active && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8) return;
+    if (!drag.active) {
+      drag.active = true;
+      suppressClick = drag.card;
+      hideNote();
+      drag.card.classList.add('is-dragging');
+    }
+    event.preventDefault();
+    clearDropTarget();
+    const bounds = drag.container.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) return;
+    const cards = [...drag.container.querySelectorAll('.game-card')];
+    const distance = (card) => {
+      const box = card.getBoundingClientRect();
+      return Math.hypot(event.clientX - (box.left + box.width / 2), event.clientY - (box.top + box.height / 2));
+    };
+    const target = cards.reduce((closest, card) => distance(card) < distance(closest) ? card : closest, drag.card);
+    if (target === drag.card) return;
+    drag.target = target;
+    target.classList.add(cards.indexOf(target) < cards.indexOf(drag.card) ? 'drop-before' : 'drop-after');
+  }
+
+  function endDrag(event, cancelled = false) {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (drag.active && !cancelled) pointerMove(event);
+    const { card, target, game, active } = drag;
+    clearDropTarget();
+    drag = null;
+    card.classList.remove('is-dragging');
+    if (card.hasPointerCapture(event.pointerId)) card.releasePointerCapture(event.pointerId);
+    if (active && !cancelled && target) {
+      const targetGame = games.find((entry) => entry.id === target.dataset.entryId);
+      if (targetGame) void saveOrder(game, targetGame, card);
+    }
+  }
+
+  function attachReorder(card, game, container) {
+    card.classList.add('can-reorder');
+    card.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || !event.isPrimary || saving || drag) return;
+      suppressClick = null;
+      drag = { card, game, container, pointerId: event.pointerId, x: event.clientX, y: event.clientY, active: false, target: null };
+      card.setPointerCapture(event.pointerId);
+    });
+    card.addEventListener('pointermove', pointerMove);
+    card.addEventListener('pointerup', (event) => endDrag(event));
+    card.addEventListener('pointercancel', (event) => endDrag(event, true));
+    card.addEventListener('lostpointercapture', (event) => endDrag(event, true));
+    card.addEventListener('dragstart', (event) => event.preventDefault());
+    card.addEventListener('keydown', (event) => {
+      if (!event.altKey || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key) || saving) return;
+      event.preventDefault();
+      const tierEntries = games.filter((entry) => entry.tier === game.tier);
+      const step = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1;
+      const target = tierEntries[tierEntries.findIndex((entry) => entry.id === game.id) + step];
+      if (target) void saveOrder(game, target, card, true);
+    });
+  }
+
+  async function persistList(nextGames, message) {
+    const result = await github.request(github.contentPath(dataPath), {
+      method: 'PUT',
+      body: { message, content: github.encode(JSON.stringify({ entries: nextGames }, null, 2) + '\n'), branch: github.branch, sha: revision },
+    });
+    games = nextGames;
+    revision = result.content.sha;
+  }
+
   function renderBoard() {
     hideNote();
+    orderHint.hidden = !unlocked;
+    orderButton.hidden = unlocked;
     for (const row of rows) {
       const container = row.querySelector('.rank-games');
       container.replaceChildren();
-      for (const game of games.filter((entry) => entry.tier === row.dataset.tier)) {
+      const tierEntries = games.filter((entry) => entry.tier === row.dataset.tier);
+      for (const game of tierEntries) {
         const card = document.createElement(unlocked ? 'button' : 'span');
         card.className = 'game-card';
         const label = document.createElement('span');
@@ -358,8 +478,13 @@
         attachNote(card, game);
         if (unlocked) {
           card.type = 'button';
+          card.dataset.entryId = game.id;
+          if (tierEntries.length > 1) attachReorder(card, game, container);
           card.setAttribute('aria-label', 'Edit ' + game.name + (listId === 'games' && game.unfinished === true ? ', unfinished' : ''));
-          card.addEventListener('click', () => openEditor(game));
+          card.addEventListener('click', () => {
+            if (suppressClick === card) { suppressClick = null; return; }
+            openEditor(game);
+          });
         }
         container.append(card);
       }
@@ -432,6 +557,7 @@
     gameNotes.disabled = value;
     if (unfinished) unfinished.disabled = value;
     addButton.disabled = value;
+    orderButton.disabled = value;
     lockButton.disabled = value;
     byId('cancel-edit').disabled = value;
     byId('use-cover-url').disabled = value;
@@ -445,6 +571,7 @@
     savedKeyButton.disabled = true;
     cancelUnlockButton.disabled = true;
     addButton.disabled = true;
+    orderButton.disabled = true;
     status(unlockStatus, 'Unlocking…');
     try {
       await github.unlock(suppliedKey);
@@ -459,7 +586,7 @@
       unlockCard.hidden = true;
       lockButton.hidden = false;
       renderBoard();
-      openEditor();
+      if (addAfterUnlock) openEditor();
       if (saveMessage) status(gameStatus, saveMessage);
     } catch (error) {
       github.clear();
@@ -469,6 +596,7 @@
       savedKeyButton.disabled = false;
       cancelUnlockButton.disabled = false;
       addButton.disabled = false;
+      orderButton.disabled = false;
     }
   }
 
@@ -487,16 +615,19 @@
     }
   }
 
-  addButton.addEventListener('click', () => {
+  function startUnlock(addEntry) {
+    addAfterUnlock = addEntry;
     if (unlocked) {
-      openEditor();
+      if (addEntry) openEditor();
       return;
     }
     unlockCard.hidden = false;
     status(unlockStatus, '');
     const stored = github.sessionKey();
     if (stored) void unlock(stored);
-  });
+  }
+  addButton.addEventListener('click', () => startUnlock(true));
+  orderButton.addEventListener('click', () => startUnlock(false));
 
   unlockForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -558,17 +689,7 @@
       const nextGames = games.some((game) => game.id === draftId)
         ? games.map((game) => game.id === draftId ? entry : game)
         : [...games, entry];
-      const result = await github.request(github.contentPath(dataPath), {
-        method: 'PUT',
-        body: {
-          message: editingId ? 'Update ' + item + ' in tier list' : 'Add ' + item + ' to tier list',
-          content: github.encode(JSON.stringify({ entries: nextGames }, null, 2) + '\n'),
-          branch: github.branch,
-          sha: revision,
-        },
-      });
-      games = nextGames;
-      revision = result.content.sha;
+      await persistList(nextGames, editingId ? 'Update ' + item + ' in tier list' : 'Add ' + item + ' to tier list');
       renderBoard();
       const wasEditing = Boolean(editingId);
       dirty = false;

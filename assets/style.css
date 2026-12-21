@@ -1291,3 +1291,12 @@ button.game-card:hover { color: var(--accent); border-color: var(--accent); back
 .important-date-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .important-date-controls button { padding: 5px 11px; font-size: 12px; }
 .important-dates-empty { padding: 22px; border: 1px dashed #d5b4c6; color: var(--muted); background: #fff7fa; text-align: center; }
+
+button.game-card.can-reorder { cursor: grab; touch-action: none; user-select: none; }
+button.game-card.can-reorder img { -webkit-user-drag: none; }
+button.game-card.is-dragging { opacity: .45; cursor: grabbing; }
+button.game-card.drop-before::before, button.game-card.drop-after::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: #a15d7e; pointer-events: none;
+}
+button.game-card.drop-before::before { left: -6px; }
+button.game-card.drop-after::after { right: -6px; }

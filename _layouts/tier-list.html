@@ -10,6 +10,7 @@ layout: default
     </div>
     <div class="tier-page-actions">
       <button class="tier-button" id="add-game" type="button">+ Add {{ page.item_phrase | escape }}</button>
+      <button class="tier-button tier-button-secondary" id="edit-order" type="button">Edit order</button>
       <button class="tier-button tier-button-secondary" id="lock-list" type="button" hidden>Lock editing</button>
     </div>
   </header>
@@ -93,6 +94,7 @@ layout: default
     </form>
   </section>
 
+  <p class="tier-status" id="order-hint" hidden>Drag covers within the same tier to change their order. You can also use Alt + arrow keys. Changes save automatically.</p>
   <p class="tier-status" id="board-status" role="status" aria-live="polite">Loading list…</p>
   <div class="tier-board-list" id="games-board" aria-label="{{ page.title | escape }} tier list">
     <section class="rank-row rank-s" data-tier="S" aria-label="S tier">

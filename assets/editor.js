@@ -8,6 +8,9 @@
   const unlockForm = byId('unlock-form');
   const accessKey = byId('access-key');
   const unlockButton = byId('unlock-button');
+  const rememberOption = byId('remember-option');
+  const rememberKey = byId('remember-key');
+  const savedKeyButton = byId('saved-key-button');
   const unlockStatus = byId('unlock-status');
   const unlockCard = byId('unlock-card');
   const writingCard = byId('writing-card');
@@ -23,6 +26,14 @@
   let current = null;
   let dirty = false;
   let busy = false;
+  const passwordManagerAvailable = typeof window.PasswordCredential === 'function' &&
+    typeof navigator.credentials?.store === 'function' &&
+    typeof navigator.credentials?.get === 'function';
+
+  if (passwordManagerAvailable) {
+    rememberOption.hidden = false;
+    savedKeyButton.hidden = false;
+  }
 
   function status(element, message, error = false) {
     element.textContent = message;
@@ -157,32 +168,73 @@
     for (const button of document.querySelectorAll('[data-format]')) button.disabled = value;
   }
 
-  unlockForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const suppliedKey = accessKey.value.trim();
+  async function unlock(suppliedKey, saveCredential = false) {
+    if (unlockButton.disabled || unlockCard.hidden) return;
     if (!suppliedKey.startsWith('github_pat_')) {
       status(unlockStatus, 'Please use a fine-grained GitHub access key beginning with github_pat_.', true);
       return;
     }
     key = suppliedKey;
     unlockButton.disabled = true;
+    savedKeyButton.disabled = true;
     status(unlockStatus, 'Unlocking…');
     try {
       const user = await request('/user');
       if (user.login.toLowerCase() !== 'thatdeegee') throw new Error('Please use a key from your thatdeegee GitHub account.');
       await request('/repos/' + repository);
       await refreshEntries();
+      let saveMessage = '';
+      if (saveCredential && passwordManagerAvailable) {
+        try {
+          await navigator.credentials.store(new window.PasswordCredential({
+            id: 'thatdeegee',
+            password: suppliedKey,
+            name: "Divya's Journal",
+          }));
+        } catch {
+          saveMessage = 'Chrome could not save your key. Your journal is unlocked for this session.';
+        }
+      }
       accessKey.value = '';
       unlockCard.hidden = true;
       writingCard.hidden = false;
       newEntry();
+      if (saveMessage) status(entryStatus, saveMessage);
       title.focus();
     } catch (error) {
       key = '';
       status(unlockStatus, error.message, true);
     } finally {
       unlockButton.disabled = false;
+      savedKeyButton.disabled = false;
     }
+  }
+
+  unlockForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    void unlock(accessKey.value.trim(), rememberKey.checked);
+  });
+
+  async function unlockWithSavedKey(mediation) {
+    if (!passwordManagerAvailable || unlockButton.disabled || unlockCard.hidden) return;
+    try {
+      const credential = await navigator.credentials.get({ password: true, mediation });
+      if (unlockButton.disabled || unlockCard.hidden) return;
+      if (credential?.type === 'password' && credential.id === 'thatdeegee') {
+        if (mediation === 'silent' && accessKey.value) return;
+        await unlock(credential.password);
+      } else if (mediation !== 'silent') {
+        status(unlockStatus, 'Chrome has no saved key for this journal. Enter your access key and choose Remember my key in Chrome.');
+      }
+    } catch {
+      if (mediation !== 'silent') {
+        status(unlockStatus, 'Chrome could not retrieve the saved key. Enter it to unlock your journal.');
+      }
+    }
+  }
+
+  savedKeyButton.addEventListener('click', () => {
+    void unlockWithSavedKey('required');
   });
 
   entries.addEventListener('change', async () => {
@@ -294,6 +346,9 @@
     writingCard.hidden = true;
     unlockCard.hidden = false;
     status(unlockStatus, 'Journal locked.');
+    if (passwordManagerAvailable && typeof navigator.credentials.preventSilentAccess === 'function') {
+      void navigator.credentials.preventSilentAccess().catch(() => {});
+    }
     accessKey.focus();
   });
 
@@ -313,4 +368,6 @@
       event.returnValue = '';
     }
   });
+
+  void unlockWithSavedKey('silent');
 })();

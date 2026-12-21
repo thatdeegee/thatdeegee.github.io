@@ -152,6 +152,18 @@ footer span { padding: 0 5px; }
 .editor-actions { margin-top: 20px; }
 .editor-page .hint { font-size: 13px; margin: 8px 0 0; }
 .editor-page .hint a { color: var(--accent); }
+.editor-page label.remember-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.editor-page .remember-key input {
+  display: inline-block;
+  width: auto;
+  accent-color: var(--accent);
+}
 .editor-page details { margin-top: 20px; color: var(--muted); font-size: 14px; }
 .editor-page summary { color: var(--accent); cursor: pointer; }
 .editor-page ol { padding-left: 22px; }

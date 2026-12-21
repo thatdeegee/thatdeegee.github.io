@@ -10,11 +10,17 @@ editor: true
   <section class="editor-card" id="unlock-card" aria-labelledby="unlock-title">
     <h2 id="unlock-title">Unlock your journal</h2>
     <p>Enter your GitHub access key to write and publish.</p>
-    <form id="unlock-form" autocomplete="off">
+    <form id="unlock-form" method="post">
+      <input type="text" name="username" value="thatdeegee" autocomplete="username" hidden>
       <label for="access-key">GitHub access key</label>
-      <input id="access-key" type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <input id="access-key" name="password" type="password" required autocomplete="current-password" spellcheck="false" placeholder="github_pat_…">
+      <label class="remember-key" id="remember-option" hidden>
+        <input type="checkbox" id="remember-key" checked>
+        Remember my key in Chrome
+      </label>
       <div class="editor-actions">
         <button type="submit" id="unlock-button">Unlock journal</button>
+        <button type="button" class="secondary" id="saved-key-button" hidden>Use saved key</button>
       </div>
     </form>
     <details>
@@ -25,7 +31,7 @@ editor: true
         <li>Under Permissions, make sure Contents is set to Read and write. Generate the key.</li>
         <li>Copy it into the field above. Treat it like a password and keep it in your password manager.</li>
       </ol>
-      <p>Your key is used only for this editor session. You'll need it again after closing or refreshing this page.</p>
+      <p>If Chrome asks to save your key, choose Save to use it again after a restart. You can remove it anytime in Chrome's Password Manager.</p>
     </details>
     <p class="status" id="unlock-status" role="status" aria-live="polite"></p>
   </section>

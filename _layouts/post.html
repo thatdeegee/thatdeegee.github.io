@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="entry">
+  <a class="back" href="{{ '/' | relative_url }}">← All entries</a>
+  <header class="entry-header">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

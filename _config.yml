@@ -1,0 +1,13 @@
+title: Divya's Journal
+description: A place for thoughts, memories, and little moments.
+url: https://thatdeegee.github.io
+permalink: /journal/:year/:month/:day/:title/
+markdown: kramdown
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - README.md

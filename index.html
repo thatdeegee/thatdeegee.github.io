@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<section class="intro">
+  <p class="greeting">Hello, I'm Divya.</p>
+  <h1>My journal<span>.</span></h1>
+  <p class="description">{{ site.description }}</p>
+</section>
+<section class="journal" aria-labelledby="journal-heading">
+  <h2 id="journal-heading">Entries</h2>
+  {% if site.posts.size > 0 %}
+  <ul class="entries">
+    {% for post in site.posts %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        <p>{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 28 }}</p>
+      </div>
+      <a class="entry-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">The first entry is coming soon.</p>
+  {% endif %}
+</section>

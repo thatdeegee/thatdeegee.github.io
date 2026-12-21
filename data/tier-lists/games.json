@@ -78,6 +78,14 @@
       "notes": "Too long? same things repeated in diff environment, doesnt feel like an improvement over astro's playroom",
       "unfinished": true,
       "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKpaFsjoBbL1-uvfx4zOnQUnmYSeOmswo6xFcq9X_4ig&s=10"
+    },
+    {
+      "id": "9243b24c-099b-452f-a721-682f0d44a5b9",
+      "name": "It Takes Two",
+      "tier": "A-",
+      "notes": "nice but not replayable imo, would've been ranked lower if there were enough good couch coop games",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_231x87.jpg?t=1796999535"
     }
   ]
 }

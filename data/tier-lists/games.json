@@ -97,12 +97,12 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/capsule_231x87.jpg?t=1785424558"
     },
     {
-      "id": "9243b24c-099b-452f-a721-682f0d44a5b9",
-      "name": "It Takes Two",
+      "id": "a27f2b76-05b7-4b4f-a457-3250135a6c1d",
+      "name": "Split Fiction",
       "tier": "A-",
-      "notes": "nice but not replayable imo, would've been ranked lower if there were enough good couch coop games",
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_231x87.jpg?t=1796999535"
+      "notes": "v fun to play, sometimes cool shit goes by too fast but makes it replayable i guess, story didn't make me feel anything",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/1988bcdc421d71cbe4c8c07940967e7a0cd752be/capsule_231x87.jpg?t=1763484567"
     },
     {
       "id": "34de46f1-72af-46ed-8e1a-79f5651228a2",
@@ -112,12 +112,12 @@
       "coverUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202502/1908/3d17c33239dab88c7e2f24af50140b3f6fa555e6030d5704.png"
     },
     {
-      "id": "a27f2b76-05b7-4b4f-a457-3250135a6c1d",
-      "name": "Split Fiction",
+      "id": "32d81dd1-ae3b-412d-9ff8-3372998eb267",
+      "name": "A Plague Tale: Innocence",
       "tier": "A-",
-      "notes": "v fun to play, sometimes cool shit goes by too fast but makes it replayable i guess, story didn't make me feel anything",
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/1988bcdc421d71cbe4c8c07940967e7a0cd752be/capsule_231x87.jpg?t=1763484567"
+      "notes": "not enough combat options, sometimes tricky, couldn't finish in 1st go",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/capsule_231x87.jpg?t=1784712345"
     },
     {
       "id": "eb9fe2c2-ed9f-4a5c-9ff2-1473d5e61785",
@@ -138,12 +138,12 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1874000/b225a16e4e2c4a9069fc87609fc34df9f65c7943/capsule_231x87.jpg?t=1796388019"
     },
     {
-      "id": "32d81dd1-ae3b-412d-9ff8-3372998eb267",
-      "name": "A Plague Tale: Innocence",
+      "id": "9243b24c-099b-452f-a721-682f0d44a5b9",
+      "name": "It Takes Two",
       "tier": "A-",
-      "notes": "not enough combat options, sometimes tricky, couldn't finish in 1st go",
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/capsule_231x87.jpg?t=1784712345"
+      "notes": "nice but not replayable imo, would've been ranked lower if there were enough good couch coop games",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_231x87.jpg?t=1796999535"
     },
     {
       "id": "47140493-a133-45cd-b931-f16774d079e6",

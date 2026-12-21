@@ -94,6 +94,14 @@
       "notes": "good stories, sweet & short",
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/capsule_231x87.jpg?t=1785424558"
+    },
+    {
+      "id": "a27f2b76-05b7-4b4f-a457-3250135a6c1d",
+      "name": "Split Fiction",
+      "tier": "A-",
+      "notes": "v fun to play, sometimes cool shit goes by too fast but makes it replayable i guess, story didn't make me feel anything",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/1988bcdc421d71cbe4c8c07940967e7a0cd752be/capsule_231x87.jpg?t=1763484567"
     }
   ]
 }

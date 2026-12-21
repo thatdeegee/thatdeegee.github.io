@@ -144,6 +144,14 @@
       "notes": "not enough combat options, sometimes tricky, couldn't finish in 1st go",
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/capsule_231x87.jpg?t=1784712345"
+    },
+    {
+      "id": "bd623293-9bdb-466b-bb28-9ccf96b4d31d",
+      "name": "A Plague Tale: Requiem",
+      "tier": "A-",
+      "notes": "better combat than 1st game, not a good story conclusion",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1182900/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1182900/capsule_231x87.jpg?t=1784712272"
     }
   ]
 }

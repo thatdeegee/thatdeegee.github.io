@@ -86,6 +86,14 @@
       "notes": "nice but not replayable imo, would've been ranked lower if there were enough good couch coop games",
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/capsule_231x87.jpg?t=1796999535"
+    },
+    {
+      "id": "102b3f10-7854-4cc4-aa11-f1d5514c9bb0",
+      "name": "What Remains of Edith Finch",
+      "tier": "B+",
+      "notes": "good stories, sweet & short",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/capsule_231x87.jpg?t=1785424558"
     }
   ]
 }

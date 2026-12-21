@@ -62,6 +62,14 @@
       "tier": "A-",
       "notes": "slow start but the actions have consequences makes it worth it, crazy story and twists at the end",
       "coverUrl": "https://image.api.playstation.com/gs2-sec/acpkgo/prod/CUSA01442_00/30/i_8d29bc9dc65290ef70267e306c51a79b541fe8c52b7532b4a58927fcbe302aa0/i/icon0.png"
+    },
+    {
+      "id": "fcb1d588-4724-4637-bd74-5b1af8b5a9ea",
+      "name": "Detroit: Become Human",
+      "tier": "S",
+      "notes": "Absolute cinema, amount of choices with real consequences is crazy, can be slow at times like with the slow walking, but has such high stakes that it makes up for it. Chloe opening screen is love. Connor vs Marcus was peak cinema moment.",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/capsule_231x87.jpg?t=1667468479"
     }
   ]
 }

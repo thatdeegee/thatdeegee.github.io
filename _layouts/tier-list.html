@@ -1,0 +1,122 @@
+---
+layout: default
+---
+<section class="tier-page" data-list="{{ page.list_id | escape }}" data-item="{{ page.item | escape }}" data-items="{{ page.items | escape }}" data-item-phrase="{{ page.item_phrase | escape }}">
+  <a class="back" href="{{ '/tier-lists/' | relative_url }}">← All tier lists</a>
+  <header class="tier-page-heading">
+    <div>
+      <h1>{{ page.title | escape }}<span>.</span></h1>
+      <p>My rankings, from S to C.</p>
+    </div>
+    <div class="tier-page-actions">
+      <button class="tier-button" id="add-game" type="button">+ Add {{ page.item_phrase | escape }}</button>
+      <button class="tier-button tier-button-secondary" id="lock-list" type="button" hidden>Lock editing</button>
+    </div>
+  </header>
+
+  <section class="tier-auth editor-card editor-page" id="unlock-card" aria-labelledby="unlock-title" hidden>
+    <h2 id="unlock-title">Unlock list editing</h2>
+    <p>Use the same GitHub access key as your journal.</p>
+    <form id="unlock-form" method="post">
+      <input type="text" name="username" value="thatdeegee" autocomplete="username" hidden>
+      <label for="access-key">GitHub access key</label>
+      <input id="access-key" name="password" type="password" required autocomplete="current-password" spellcheck="false">
+      <label class="remember-key" id="remember-option" hidden>
+        <input type="checkbox" id="remember-key"> Also save my key in Chrome for future tabs
+      </label>
+      <div class="editor-actions">
+        <button type="submit" id="unlock-button">Unlock list</button>
+        <button type="button" class="secondary" id="saved-key-button" hidden>Use saved key</button>
+        <button type="button" class="secondary" id="cancel-unlock">Cancel</button>
+      </div>
+    </form>
+    <p class="status" id="unlock-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="tier-edit editor-card editor-page" id="game-editor" aria-labelledby="game-editor-title" hidden>
+    <h2 id="game-editor-title">Add {{ page.item_phrase | escape }}</h2>
+    <form id="game-form" autocomplete="off">
+      <div class="game-fields">
+        <div class="game-name-field">
+          <label for="game-name">{{ page.name_label | escape }}</label>
+          <input id="game-name" required maxlength="120" placeholder="{{ page.placeholder | escape }}">
+        </div>
+        <div>
+          <label for="game-tier">Tier</label>
+          <select id="game-tier" required>
+            <option value="">Choose a tier</option>
+            <option value="S">S</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </div>
+      </div>
+      {% if page.list_id == 'games' %}
+      <label class="unfinished-option" for="game-unfinished">
+        <input type="checkbox" id="game-unfinished">
+        <span>Unfinished <small>I haven't completed this game.</small></span>
+      </label>
+      {% endif %}
+      <section class="cover-picker" aria-label="Cover image">
+        <div class="cover-picker-header">
+          <div id="cover-preview" class="selected-cover" aria-hidden="true"></div>
+          <div>
+            <h3>Cover image</h3>
+            <p id="cover-status" class="hint" role="status" aria-live="polite">Enter a title to find its cover.</p>
+          </div>
+        </div>
+        <div id="cover-results" class="cover-results" aria-label="Matching {{ page.items | escape }}"></div>
+        <details class="manual-cover">
+          <summary>Use a cover image link</summary>
+          <label for="cover-url">Cover image URL</label>
+          <div class="manual-cover-actions">
+            <input id="cover-url" type="text" inputmode="url" placeholder="https://…" autocomplete="off">
+            <button type="button" class="secondary" id="use-cover-url">Use this image</button>
+          </div>
+        </details>
+        <p class="hint">Cover search powered by <a href="{{ page.provider_url | escape }}" target="_blank" rel="noopener noreferrer">{{ page.provider_name | escape }}</a>.</p>
+      </section>
+      <div class="game-notes-field">
+        <label for="game-notes">Notes <span class="optional-label">(optional)</span></label>
+        <textarea id="game-notes" rows="3" placeholder="What did you think?"></textarea>
+        <p class="hint">These notes appear when someone hovers over the cover.</p>
+      </div>
+      <div class="editor-actions">
+        <button type="submit" id="save-game">Add {{ page.item | escape }}</button>
+        <button type="button" class="secondary" id="cancel-edit">Cancel</button>
+      </div>
+      <p class="hint">Changes to this list are saved to GitHub.</p>
+      <p class="status" id="game-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <p class="tier-status" id="board-status" role="status" aria-live="polite">Loading list…</p>
+  <div class="tier-board-list" id="games-board" aria-label="{{ page.title | escape }} tier list">
+    <section class="rank-row rank-s" data-tier="S" aria-label="S tier">
+      <h2>S</h2><div class="rank-games" id="rank-s"></div>
+    </section>
+    <section class="rank-row rank-aplus" data-tier="A+" aria-label="A plus tier">
+      <h2>A+</h2><div class="rank-games" id="rank-aplus"></div>
+    </section>
+    <section class="rank-row rank-aminus" data-tier="A-" aria-label="A minus tier">
+      <h2>A−</h2><div class="rank-games" id="rank-aminus"></div>
+    </section>
+    <section class="rank-row rank-bplus" data-tier="B+" aria-label="B plus tier">
+      <h2>B+</h2><div class="rank-games" id="rank-bplus"></div>
+    </section>
+    <section class="rank-row rank-b" data-tier="B" aria-label="B tier">
+      <h2>B</h2><div class="rank-games" id="rank-b"></div>
+    </section>
+    <section class="rank-row rank-c" data-tier="C" aria-label="C tier">
+      <h2>C</h2><div class="rank-games" id="rank-c"></div>
+    </section>
+  </div>
+  <aside class="game-note-tooltip" id="game-note-tooltip" role="tooltip" hidden>
+    <div id="game-note-text"></div>
+  </aside>
+</section>
+<script src="{{ '/assets/github.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/tier-list.js' | relative_url }}" defer></script>

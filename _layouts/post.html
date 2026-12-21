@@ -1,11 +1,16 @@
 ---
 layout: default
 ---
-<article class="entry">
-  <a class="back" href="{{ '/' | relative_url }}">← All entries</a>
-  <header class="entry-header">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-    <h1>{{ page.title | escape }}</h1>
-  </header>
-  <div class="prose">{{ content }}</div>
+<article class="entry diary-reading">
+  <a class="back" href="{{ '/journal/entries/' | relative_url }}">← All entries</a>
+  <div class="diary-paper">
+    <header class="entry-header">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%A, %B %-d, %Y" }}</time>
+      <h1>{{ page.title | escape }}</h1>
+    </header>
+    <div class="prose">{{ content }}</div>
+    <div class="diary-paper-footer">
+      <a class="diary-read-link" href="{{ '/write/' | relative_url }}?entry={{ page.path | url_encode }}">Edit this entry ✎</a>
+    </div>
+  </div>
 </article>

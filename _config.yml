@@ -1,13 +1,15 @@
-title: Divya's Journal
-description: A place for thoughts, memories, and little moments.
+title: Memory Garden
+description: A place for the things I love and the things I want to remember.
 url: https://thatdeegee.github.io
 permalink: /journal/:year/:month/:day/:title/
 markdown: kramdown
+future: true
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+      section: journal
 exclude:
   - README.md

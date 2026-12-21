@@ -1,0 +1,44 @@
+---
+layout: default
+title: Journal Entries
+section: journal
+---
+<section class="diary-page">
+  <a class="back" href="{{ '/journal/' | relative_url }}">← Journal sections</a>
+  <header class="diary-heading">
+    <h1>My diary<span>.</span></h1>
+    <p>For the memories and stories I want to write down.</p>
+  </header>
+  <div class="diary-book">
+    <aside class="diary-index" aria-label="Diary dates">
+      <h2>Date index</h2>
+      <label for="diary-date">Find a day</label>
+      <input type="date" id="diary-date">
+      <a class="diary-write-button" id="diary-write-link" href="{{ '/write/' | relative_url }}">Write today <span aria-hidden="true">✎</span></a>
+      <div class="diary-months">
+        <h3>Archive</h3>
+        <button type="button" class="diary-index-button" id="diary-all" aria-pressed="true">All entries</button>
+        <div id="diary-month-list"></div>
+      </div>
+    </aside>
+    <section class="diary-pages" aria-labelledby="diary-archive-title">
+      <h2 id="diary-archive-title">All entries</h2>
+      <div class="diary-entry-list" id="diary-entry-list">
+        {% for post in site.posts %}
+        <article class="diary-entry-preview" data-date="{{ post.date | date: '%Y-%m-%d' }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p>{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 35 }}</p>
+          <a class="diary-read-link" href="{{ post.url | relative_url }}">Read entry ›</a>
+        </article>
+        {% endfor %}
+      </div>
+      <div id="diary-empty" class="diary-empty" hidden>
+        <span class="diary-empty-heart" aria-hidden="true">♡</span>
+        <p id="diary-empty-text">Your diary is waiting for its first entry.</p>
+        <a class="diary-read-link" id="diary-empty-write" href="{{ '/write/' | relative_url }}">Write an entry ›</a>
+      </div>
+    </section>
+  </div>
+</section>
+<script src="{{ '/assets/diary-index.js' | relative_url }}" defer></script>

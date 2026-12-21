@@ -3,22 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if page.editor %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">{% endif %}
+  {% if page.cover_search %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com https://www.cheapshark.com https://v3-cinemeta.strem.io https://api.tvmaze.com https://kitsu.io; img-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  {% elsif page.editor %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' https: data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  {% else %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">{% endif %}
   <meta name="description" content="{{ site.description | escape }}">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  {% if page.rich_editor %}<link rel="stylesheet" href="{{ '/assets/vendor/quill-2.0.3.css' | relative_url }}">{% endif %}
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
   <div class="page">
     <header class="masthead">
-      <a class="wordmark" href="{{ '/' | relative_url }}">divya<span>.</span></a>
+      <a class="wordmark" href="{{ '/' | relative_url }}"><span class="wordmark-flower" aria-hidden="true">✿</span> {{ site.title }}</a>
       <nav aria-label="Main navigation">
-        <a href="{{ '/' | relative_url }}">Journal</a>
-        <a href="{{ '/write/' | relative_url }}" class="write-link">Write an entry</a>
+        <a href="{{ '/' | relative_url }}"{% if page.section == 'home' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ '/tier-lists/' | relative_url }}"{% if page.section == 'tier-lists' %} aria-current="page"{% endif %}>Tier lists</a>
+        <a href="{{ '/journal/' | relative_url }}"{% if page.section == 'journal' %} aria-current="page"{% endif %}>Journal</a>
       </nav>
     </header>
     <main>{{ content }}</main>
-    <footer>Divya's Journal <span aria-hidden="true">·</span> {{ 'now' | date: '%Y' }}</footer>
+    <footer><span class="footer-heart" aria-hidden="true">♡</span> {{ site.title }} <span aria-hidden="true">·</span> {{ 'now' | date: '%Y' }}</footer>
   </div>
 </body>
 </html>

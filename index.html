@@ -1,27 +1,54 @@
 ---
 layout: default
+section: home
 ---
-<section class="intro">
-  <p class="greeting">Hello, I'm Divya.</p>
-  <h1>My journal<span>.</span></h1>
-  <p class="description">{{ site.description }}</p>
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="garden-sticker garden-bloom" aria-hidden="true">
+    <span class="plant-stem"></span>
+    <span class="plant-leaf leaf-upper"></span>
+    <span class="plant-leaf leaf-lower"></span>
+    <span class="plant-blossom"></span>
+    <span class="plant-pot"></span>
+  </div>
+  <div class="garden-sticker garden-leaves" aria-hidden="true">
+    <span class="plant-stem"></span>
+    <span class="plant-leaf leaf-upper"></span>
+    <span class="plant-leaf leaf-middle"></span>
+    <span class="plant-leaf leaf-lower"></span>
+    <span class="plant-leaf leaf-top"></span>
+    <span class="plant-pot"></span>
+  </div>
+  <div class="hero-flourish" aria-hidden="true"><span>✿</span> ˚₊‧ ♡ ‧₊˚ <span>✿</span></div>
+  <h1 id="home-title">my little corner<br>of the <em>internet.</em></h1>
+  <p class="home-description">A place for the things I love and the things I want to remember.</p>
 </section>
-<section class="journal" aria-labelledby="journal-heading">
-  <h2 id="journal-heading">Entries</h2>
-  {% if site.posts.size > 0 %}
-  <ul class="entries">
-    {% for post in site.posts %}
-    <li>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-      <div>
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-        <p>{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 28 }}</p>
+
+<section class="home-destinations" aria-label="Explore my website">
+  <a class="destination-card tier-card" href="{{ '/tier-lists/' | relative_url }}">
+    <h2 class="destination-heading"><span aria-hidden="true">✦</span> Tier lists <span class="window-decoration" aria-hidden="true"></span></h2>
+    <div class="destination-art tier-art" aria-hidden="true">
+      <div class="tier-board">
+        <span><i></i><b></b><b></b><b></b></span>
+        <span><i></i><b></b><b></b></span>
+        <span><i></i><b></b><b></b></span>
       </div>
-      <a class="entry-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a>
-    </li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p class="empty">The first entry is coming soon.</p>
-  {% endif %}
+      <span class="tier-sparkle">✦</span>
+    </div>
+    <div class="destination-copy">
+      <p>Ranking the games I play, the movies I watch, and all my little favourites.</p>
+      <span class="destination-action">Explore tier lists <span aria-hidden="true">›</span></span>
+    </div>
+  </a>
+  <a class="destination-card journal-card" href="{{ '/journal/' | relative_url }}">
+    <h2 class="destination-heading"><span aria-hidden="true">♡</span> Journal <span class="window-decoration" aria-hidden="true"></span></h2>
+    <div class="destination-art journal-art" aria-hidden="true">
+      <div class="notebook"><div class="notebook-lines"></div><span>♡</span></div>
+      <div class="notebook-pencil"></div>
+      <span class="journal-sparkle">✧</span>
+    </div>
+    <div class="destination-copy">
+      <p>Little moments, thoughts, memories, and everything in between.</p>
+      <span class="destination-action">Read my journal <span aria-hidden="true">›</span></span>
+    </div>
+  </a>
 </section>

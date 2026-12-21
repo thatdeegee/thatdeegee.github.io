@@ -1,0 +1,52 @@
+---
+layout: default
+title: Important Dates
+section: journal
+editor: true
+---
+<section class="gratitude-page important-dates-page">
+  <a class="back" href="{{ '/journal/' | relative_url }}">← Journal sections</a>
+  <header class="gratitude-heading">
+    <h1>Important dates<span>.</span></h1>
+    <p>Birthdays, milestones and days worth remembering.</p>
+  </header>
+  <div class="important-dates-actions editor-page">
+    <button type="button" id="edit-dates">Edit important dates</button>
+    <button type="button" class="secondary" id="lock-dates" hidden>Lock journal</button>
+  </div>
+  <section id="unlock-card" class="editor-card editor-page" aria-labelledby="unlock-title" hidden>
+    <h2 id="unlock-title">Unlock your journal</h2>
+    <p>Use the same GitHub access key as your journal.</p>
+    <form id="unlock-form" method="post">
+      <input type="text" name="username" value="thatdeegee" autocomplete="username" hidden>
+      <label for="access-key">GitHub access key</label>
+      <input id="access-key" name="password" type="password" required autocomplete="current-password" spellcheck="false">
+      <label class="remember-key" id="remember-option" hidden><input type="checkbox" id="remember-key"> Also save my key in Chrome for future tabs</label>
+      <div class="editor-actions">
+        <button type="submit" id="unlock-button">Unlock journal</button>
+        <button type="button" class="secondary" id="saved-key-button" hidden>Use saved key</button>
+        <button type="button" class="secondary" id="cancel-unlock">Cancel</button>
+      </div>
+    </form>
+    <p id="unlock-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+  <section id="dates-editor" class="editor-card editor-page" hidden>
+    <h2 id="date-form-title">Add a date</h2>
+    <form id="date-form" autocomplete="off">
+      <div class="diary-editor-fields">
+        <div><label for="important-date">Date</label><input id="important-date" type="date" required></div>
+        <div><label for="date-title">Occasion</label><input id="date-title" type="text" maxlength="160" placeholder="What happened?" required></div>
+      </div>
+      <label for="date-notes">Notes <span class="optional-label">(optional)</span></label>
+      <textarea id="date-notes" rows="3" placeholder="Anything you want to remember about this day…"></textarea>
+      <div class="editor-actions">
+        <button type="submit" id="save-date">Save date</button>
+        <button type="button" class="secondary" id="cancel-date" hidden>Cancel edit</button>
+      </div>
+    </form>
+  </section>
+  <p id="dates-status" class="status" role="status" aria-live="polite"></p>
+  <div id="dates-list" aria-label="Important dates"></div>
+</section>
+<script src="{{ '/assets/github.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/important-dates.js' | relative_url }}" defer></script>

@@ -55,6 +55,13 @@
       "unfinished": true,
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/837470/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/837470/capsule_231x87.jpg?t=1699052664"
+    },
+    {
+      "id": "0a50fb99-de2f-4a08-b0e0-12ad8e09f194",
+      "name": "Life Is Strange",
+      "tier": "A-",
+      "notes": "slow start but the actions have consequences makes it worth it, crazy story and twists at the end",
+      "coverUrl": "https://image.api.playstation.com/gs2-sec/acpkgo/prod/CUSA01442_00/30/i_8d29bc9dc65290ef70267e306c51a79b541fe8c52b7532b4a58927fcbe302aa0/i/icon0.png"
     }
   ]
 }

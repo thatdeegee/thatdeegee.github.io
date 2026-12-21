@@ -118,6 +118,15 @@
       "notes": "only game i binge played, might have been so fun cuz i played with shefola but great nonetheless",
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/capsule_231x87.jpg?t=1778464947"
+    },
+    {
+      "id": "eb9fe2c2-ed9f-4a5c-9ff2-1473d5e61785",
+      "name": "Until Dawn",
+      "tier": "C",
+      "notes": "too slow? couldnt really tell if our actions were having consequences or not until we played",
+      "unfinished": true,
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2172010/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2172010/capsule_231x87.jpg?t=1750959555"
     }
   ]
 }

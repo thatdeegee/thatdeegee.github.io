@@ -73,12 +73,13 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1243830/capsule_231x87.jpg?t=1797850427"
     },
     {
-      "id": "7e29a8d6-036f-4a74-a5d7-5ebf48c01633",
-      "name": "Astro's Bot",
+      "id": "8696e3f6-b2aa-4d72-a23c-94c221365e40",
+      "name": "Hogwarts Legacy",
       "tier": "B+",
-      "notes": "Too long? same things repeated in diff environment, doesnt feel like an improvement over astro's playroom",
+      "notes": "amazing start, idk why i cant finish it, tried multiple times, still gives good feeling and nostalgia",
       "unfinished": true,
-      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKpaFsjoBbL1-uvfx4zOnQUnmYSeOmswo6xFcq9X_4ig&s=10"
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/4617336bf98ab04289173328838f18303673457f/capsule_231x87.jpg?t=1790708992"
     },
     {
       "id": "a27f2b76-05b7-4b4f-a457-3250135a6c1d",
@@ -89,12 +90,12 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/1988bcdc421d71cbe4c8c07940967e7a0cd752be/capsule_231x87.jpg?t=1763484567"
     },
     {
-      "id": "102b3f10-7854-4cc4-aa11-f1d5514c9bb0",
-      "name": "What Remains of Edith Finch",
+      "id": "7e29a8d6-036f-4a74-a5d7-5ebf48c01633",
+      "name": "Astro's Bot",
       "tier": "B+",
-      "notes": "good stories, sweet & short",
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/capsule_231x87.jpg?t=1785424558"
+      "notes": "Too long? same things repeated in diff environment, doesnt feel like an improvement over astro's playroom",
+      "unfinished": true,
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKpaFsjoBbL1-uvfx4zOnQUnmYSeOmswo6xFcq9X_4ig&s=10"
     },
     {
       "id": "32d81dd1-ae3b-412d-9ff8-3372998eb267",
@@ -154,13 +155,12 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/capsule_231x87.jpg?t=1778464947"
     },
     {
-      "id": "8696e3f6-b2aa-4d72-a23c-94c221365e40",
-      "name": "Hogwarts Legacy",
+      "id": "102b3f10-7854-4cc4-aa11-f1d5514c9bb0",
+      "name": "What Remains of Edith Finch",
       "tier": "B+",
-      "notes": "amazing start, idk why i cant finish it, tried multiple times, still gives good feeling and nostalgia",
-      "unfinished": true,
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/4617336bf98ab04289173328838f18303673457f/capsule_231x87.jpg?t=1790708992"
+      "notes": "good stories, sweet & short",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/501300/capsule_231x87.jpg?t=1785424558"
     }
   ]
 }

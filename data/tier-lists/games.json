@@ -102,6 +102,14 @@
       "notes": "v fun to play, sometimes cool shit goes by too fast but makes it replayable i guess, story didn't make me feel anything",
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/1988bcdc421d71cbe4c8c07940967e7a0cd752be/capsule_231x87.jpg?t=1763484567"
+    },
+    {
+      "id": "7cbfcf9e-0819-4d9a-92d4-a37b6cee480e",
+      "name": "Overcooked! All You Can Eat",
+      "tier": "S",
+      "notes": "Best couch co-op ever, replayed so many times we got bored, the comfort sitcom equivalent of games",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1243830/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1243830/capsule_231x87.jpg?t=1797850427"
     }
   ]
 }

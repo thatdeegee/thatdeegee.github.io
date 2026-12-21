@@ -1,0 +1,62 @@
+---
+layout: default
+title: Write an entry
+editor: true
+---
+<section class="editor-page">
+  <h1>Write an entry<span>.</span></h1>
+  <p class="editor-intro">A little space for whatever's on your mind.</p>
+
+  <section class="editor-card" id="unlock-card" aria-labelledby="unlock-title">
+    <h2 id="unlock-title">Unlock your journal</h2>
+    <p>Enter your GitHub access key to write and publish.</p>
+    <form id="unlock-form" autocomplete="off">
+      <label for="access-key">GitHub access key</label>
+      <input id="access-key" type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <div class="editor-actions">
+        <button type="submit" id="unlock-button">Unlock journal</button>
+      </div>
+    </form>
+    <details>
+      <summary>How do I get an access key?</summary>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new?name=Divya%27s%20Journal&amp;target_name=thatdeegee&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">Create a fine-grained key on GitHub.</a></li>
+        <li>Under Repository access, choose Only select repositories and select <strong>thatdeegee.github.io</strong>.</li>
+        <li>Under Permissions, make sure Contents is set to Read and write. Generate the key.</li>
+        <li>Copy it into the field above. Treat it like a password and keep it in your password manager.</li>
+      </ol>
+      <p>Your key is used only for this editor session. You'll need it again after closing or refreshing this page.</p>
+    </details>
+    <p class="status" id="unlock-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="editor-card" id="writing-card" aria-label="Journal editor" hidden>
+    <div class="editor-top">
+      <p id="editor-date"></p>
+      <button type="button" class="secondary" id="lock-button">Lock journal</button>
+    </div>
+    <label for="entries">Your entries</label>
+    <select id="entries" class="entry-select"><option value="">New entry</option></select>
+
+    <form id="entry-form" autocomplete="off">
+      <label for="entry-title">Title</label>
+      <input class="title-input" id="entry-title" required maxlength="200" placeholder="Give this moment a name…" autocomplete="off">
+      <label for="entry-body">Your writing</label>
+      <div class="editor-toolbar" aria-label="Formatting">
+        <button type="button" class="secondary" data-format="bold" title="Bold">Bold</button>
+        <button type="button" class="secondary" data-format="italic" title="Italic">Italic</button>
+        <button type="button" class="secondary" data-format="heading" title="Heading">Heading</button>
+        <button type="button" class="secondary" data-format="list" title="List">List</button>
+      </div>
+      <textarea id="entry-body" required placeholder="Start writing here…" autocomplete="off"></textarea>
+      <p class="hint">Paragraphs and formatting are saved with your entry.</p>
+      <div class="editor-actions">
+        <button id="publish-button" type="submit">Publish entry</button>
+        <a id="view-journal" class="back" href="{{ '/' | relative_url }}">View journal</a>
+      </div>
+      <p id="save-note" class="hint">Published entries are public. Save before closing this page.</p>
+      <p class="status" id="entry-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</section>
+<script src="{{ '/assets/editor.js' | relative_url }}" defer></script>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.editor %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">{% endif %}
   <meta name="description" content="{{ site.description | escape }}">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
@@ -11,7 +12,10 @@
   <div class="page">
     <header class="masthead">
       <a class="wordmark" href="{{ '/' | relative_url }}">divya<span>.</span></a>
-      <nav aria-label="Main navigation"><a href="{{ '/' | relative_url }}">Journal</a></nav>
+      <nav aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}">Journal</a>
+        <a href="{{ '/write/' | relative_url }}" class="write-link">Write an entry</a>
+      </nav>
     </header>
     <main>{{ content }}</main>
     <footer>Divya's Journal <span aria-hidden="true">·</span> {{ 'now' | date: '%Y' }}</footer>

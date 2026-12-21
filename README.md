@@ -2,7 +2,17 @@
 
 Your website lives at https://thatdeegee.github.io.
 
-## Write an entry
+## Write an entry on your website
+
+1. Open [your journal's writing page](https://thatdeegee.github.io/write/).
+2. The first time, expand **How do I get an access key?** and follow its instructions to create a fine-grained GitHub access key for this repository. Give the key only **Contents: Read and write** permission and keep it in a password manager.
+3. Paste the key into the password field and click **Unlock journal**.
+4. Write an entry and click **Publish entry**. To edit an existing entry, select it under **Your entries** and click **Save changes**.
+5. Refresh your journal after GitHub Pages finishes its build.
+
+Entries are saved as files in GitHub and available from other devices. The writing page keeps your access key and unsaved writing in memory for the current session. Save before leaving the page. The website and repository are public, so only publish writing you want to share.
+
+## Alternative: write on GitHub
 
 1. Open the repository on GitHub and select **Add file → Create new file**.
 2. For the file name, enter a date and title like `_posts/2026-12-21-a-little-moment.md`. Replace the date and title with your own.

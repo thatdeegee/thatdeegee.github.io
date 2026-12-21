@@ -152,6 +152,15 @@
       "notes": "better combat than 1st game, not a good story conclusion",
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1182900/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1182900/capsule_231x87.jpg?t=1784712272"
+    },
+    {
+      "id": "8696e3f6-b2aa-4d72-a23c-94c221365e40",
+      "name": "Hogwarts Legacy",
+      "tier": "B+",
+      "notes": "amazing start, idk why i cant finish it, tried multiple times, still gives good feeling and nostalgia",
+      "unfinished": true,
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/4617336bf98ab04289173328838f18303673457f/capsule_231x87.jpg?t=1790708992"
     }
   ]
 }

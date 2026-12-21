@@ -65,11 +65,12 @@
       "coverUrl": "https://image.api.playstation.com/gs2-sec/acpkgo/prod/CUSA01442_00/30/i_8d29bc9dc65290ef70267e306c51a79b541fe8c52b7532b4a58927fcbe302aa0/i/icon0.png"
     },
     {
-      "id": "34de46f1-72af-46ed-8e1a-79f5651228a2",
-      "name": "Astro's Playroom",
+      "id": "7cbfcf9e-0819-4d9a-92d4-a37b6cee480e",
+      "name": "Overcooked! All You Can Eat",
       "tier": "S",
-      "notes": "best use of the dualsense controllers till date",
-      "coverUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202502/1908/3d17c33239dab88c7e2f24af50140b3f6fa555e6030d5704.png"
+      "notes": "Best couch co-op ever, replayed so many times we got bored, the comfort sitcom equivalent of games",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1243830/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1243830/capsule_231x87.jpg?t=1797850427"
     },
     {
       "id": "7e29a8d6-036f-4a74-a5d7-5ebf48c01633",
@@ -104,12 +105,11 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2001120/1988bcdc421d71cbe4c8c07940967e7a0cd752be/capsule_231x87.jpg?t=1763484567"
     },
     {
-      "id": "7cbfcf9e-0819-4d9a-92d4-a37b6cee480e",
-      "name": "Overcooked! All You Can Eat",
+      "id": "34de46f1-72af-46ed-8e1a-79f5651228a2",
+      "name": "Astro's Playroom",
       "tier": "S",
-      "notes": "Best couch co-op ever, replayed so many times we got bored, the comfort sitcom equivalent of games",
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1243830/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1243830/capsule_231x87.jpg?t=1797850427"
+      "notes": "best use of the dualsense controllers till date",
+      "coverUrl": "https://image.api.playstation.com/vulcan/ap/rnd/202502/1908/3d17c33239dab88c7e2f24af50140b3f6fa555e6030d5704.png"
     },
     {
       "id": "47140493-a133-45cd-b931-f16774d079e6",

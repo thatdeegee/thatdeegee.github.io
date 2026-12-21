@@ -138,20 +138,20 @@
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1874000/b225a16e4e2c4a9069fc87609fc34df9f65c7943/capsule_231x87.jpg?t=1796388019"
     },
     {
-      "id": "47140493-a133-45cd-b931-f16774d079e6",
-      "name": "Resident Evil 7 Biohazard",
-      "tier": "A-",
-      "notes": "only game i binge played, might have been so fun cuz i played with shefola but great nonetheless",
-      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/library_600x900.jpg",
-      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/capsule_231x87.jpg?t=1778464947"
-    },
-    {
       "id": "32d81dd1-ae3b-412d-9ff8-3372998eb267",
       "name": "A Plague Tale: Innocence",
       "tier": "A-",
       "notes": "not enough combat options, sometimes tricky, couldn't finish in 1st go",
       "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/library_600x900.jpg",
       "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/capsule_231x87.jpg?t=1784712345"
+    },
+    {
+      "id": "47140493-a133-45cd-b931-f16774d079e6",
+      "name": "Resident Evil 7 Biohazard",
+      "tier": "A-",
+      "notes": "only game i binge played, might have been so fun cuz i played with shefola but great nonetheless",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/library_600x900.jpg",
+      "coverFallback": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/capsule_231x87.jpg?t=1778464947"
     },
     {
       "id": "8696e3f6-b2aa-4d72-a23c-94c221365e40",

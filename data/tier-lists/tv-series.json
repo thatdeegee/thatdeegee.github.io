@@ -23,6 +23,14 @@
       "notes": "Most wholesome and funny probably",
       "coverUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/359/898320.jpg",
       "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/359/898320.jpg"
+    },
+    {
+      "id": "b0923862-c58f-48cf-95bf-75d7c8168f2c",
+      "name": "Friends",
+      "tier": "S",
+      "notes": "Seen too many times at its own stake but jokes are too classically funny",
+      "coverUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/41/104565.jpg",
+      "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/41/104565.jpg"
     }
   ]
 }

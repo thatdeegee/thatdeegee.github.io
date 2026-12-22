@@ -17,20 +17,20 @@
       "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/0/2451.jpg"
     },
     {
-      "id": "8d19e735-5cb9-42c8-9021-fae1c0ae7534",
-      "name": "Modern Family",
-      "tier": "S",
-      "notes": "Most wholesome and funny probably",
-      "coverUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/359/898320.jpg",
-      "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/359/898320.jpg"
-    },
-    {
       "id": "b0923862-c58f-48cf-95bf-75d7c8168f2c",
       "name": "Friends",
       "tier": "S",
       "notes": "Seen too many times at its own stake but jokes are too classically funny",
       "coverUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/41/104565.jpg",
       "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/41/104565.jpg"
+    },
+    {
+      "id": "8d19e735-5cb9-42c8-9021-fae1c0ae7534",
+      "name": "Modern Family",
+      "tier": "S",
+      "notes": "Most wholesome and funny probably",
+      "coverUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/359/898320.jpg",
+      "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/359/898320.jpg"
     },
     {
       "id": "6b1d4446-bfe7-4cbe-9509-2fcb7c7fc9ec",

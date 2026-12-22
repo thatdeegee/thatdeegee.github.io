@@ -48,9 +48,11 @@
     },
     {
       "id": "4cd1b58a-37e2-4be4-a970-389ef7f0dbd5",
-      "name": "Schitz",
+      "name": "Schitt's Creek",
       "tier": "B",
-      "notes": "I see the charm in viral clips but idk why couldn’t finish dIdnt make me laugh enough"
+      "notes": "I see the charm in viral clips but idk why couldn’t finish dIdnt make me laugh enough",
+      "coverUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/279/697623.jpg",
+      "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/279/697623.jpg"
     }
   ]
 }

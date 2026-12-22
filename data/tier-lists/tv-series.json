@@ -15,6 +15,14 @@
       "notes": "Jokes are dated definitely but for many reasons has been my #1 sitcom for years now",
       "coverUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/0/2451.jpg",
       "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/0/2451.jpg"
+    },
+    {
+      "id": "8d19e735-5cb9-42c8-9021-fae1c0ae7534",
+      "name": "Modern Family",
+      "tier": "S",
+      "notes": "Most wholesome and funny probably",
+      "coverUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/359/898320.jpg",
+      "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/359/898320.jpg"
     }
   ]
 }

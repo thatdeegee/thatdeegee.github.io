@@ -1,3 +1,12 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "id": "0395b425-61bf-4159-ae68-035cd5ef35b9",
+      "name": "Breaking Bad",
+      "tier": "A+",
+      "notes": "Had great ups but also downs or boring sometimes but good made me feel feelings",
+      "coverUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg",
+      "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/501/1253519.jpg"
+    }
+  ]
 }

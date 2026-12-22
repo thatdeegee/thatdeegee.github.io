@@ -42,9 +42,11 @@
     },
     {
       "id": "2a86b7e0-40e4-40ef-a0b4-fe1fd90fdbee",
-      "name": "Better call",
+      "name": "Better Call Saul",
       "tier": "B+",
-      "notes": "I just expected more, had some really good moments but for the most part slow and lil boring"
+      "notes": "I just expected more, had some really good moments but for the most part slow and lil boring",
+      "coverUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253515.jpg",
+      "coverFallback": "https://static.tvmaze.com/uploads/images/original_untouched/501/1253515.jpg"
     },
     {
       "id": "4cd1b58a-37e2-4be4-a970-389ef7f0dbd5",

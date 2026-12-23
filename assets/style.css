@@ -1278,17 +1278,43 @@ button.game-card:hover { color: var(--accent); border-color: var(--accent); back
 .date-illustration { display: grid; width: 70px; background: #fffafc; border: 2px solid #c19bb0; border-radius: 3px; box-shadow: 3px 4px 0 #bfa2b777; transform: rotate(6deg); text-align: center; }
 .date-illustration span { padding: 4px; background: #edc0d1; color: #9f6682; border-bottom: 1px solid #c19bb0; }
 .date-illustration strong { padding: 8px; font: 29px/1 Georgia, serif; color: #a66c89; }
-.important-dates-actions { margin-bottom: 16px; }
+.important-dates-actions { margin: 0 0 20px; padding: 0; }
 .important-dates-page .editor-card { margin: 0 0 20px; }
 .important-dates-page .editor-card h2 { font: bold 20px/1.3 'Courier New', monospace; margin: 0 0 15px; }
+.important-dates-page textarea { min-height: 95px; font: 14px/1.6 Verdana, sans-serif; }
 .important-dates-page .status { color: var(--muted); font-size: 13px; }
 .important-dates-page .status.error { color: #a43b32; }
-#dates-list { display: grid; gap: 12px; }
-.important-date-card { padding: 16px 20px; background: #fffafd; border: 1px solid #d6b1c6; border-left: 5px solid #b5c5a1; border-radius: 3px; }
-.important-date-card time { color: var(--accent); font: bold 13px/1.5 'Courier New', monospace; }
-.important-date-card h2 { font: bold 20px/1.3 Georgia, serif; margin: 6px 0; overflow-wrap: anywhere; }
-.important-date-card p { margin: 7px 0 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
-.important-date-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.important-dates-page > .status:empty { display: none; }
+#dates-list { display: grid; gap: 28px; }
+.datebook-year-heading {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 12px;
+  color: var(--accent); font: bold 28px/1 'Courier New', monospace;
+}
+.datebook-year-heading::after { content: ''; flex: 1; border-top: 1px dashed #d8b7c8; }
+.datebook-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; align-items: start; }
+.datebook-month { min-width: 0; background: #fffafd; border: 1px solid #d5b5c5; border-radius: 3px; box-shadow: 3px 3px 0 #efdae4; overflow: hidden; }
+.datebook-month h3 {
+  margin: 0; padding: 10px 14px; background: #e9efdf; color: #60744e;
+  border-bottom: 1px solid #d1ddc1; font: bold 15px/1.3 'Courier New', monospace;
+}
+.datebook-days { padding: 3px 12px; }
+.datebook-day { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; align-items: start; padding: 11px 0; }
+.datebook-day + .datebook-day { border-top: 1px dashed #ead5df; }
+.datebook-day time {
+  display: grid; place-items: center; align-content: center; min-height: 65px; gap: 2px;
+  background: #f8e4ed; border: 1px solid #e5bed1; border-radius: 3px;
+  color: #a45e80; text-align: center;
+}
+.datebook-day time strong { font: bold 30px/1 'Courier New', monospace; letter-spacing: -.05em; }
+.datebook-day time span { font: 10px/1.2 Verdana, sans-serif; text-transform: uppercase; letter-spacing: .07em; }
+.datebook-occasions { align-self: center; min-width: 0; }
+.datebook-occasion + .datebook-occasion { margin-top: 9px; padding-top: 9px; border-top: 1px dotted #e1c9d6; }
+.datebook-occasion h4 { color: var(--ink); font: bold 16px/1.35 Georgia, serif; margin: 0; overflow-wrap: anywhere; }
+.datebook-occasion p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.datebook-notes { margin-top: 5px; font-size: 11px; color: var(--accent); }
+.datebook-notes summary { cursor: pointer; text-decoration: underline; width: fit-content; }
+.important-date-controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; }
+@media (max-width: 640px) { .datebook-months { grid-template-columns: 1fr; } }
 .important-date-controls button { padding: 5px 11px; font-size: 12px; }
 .important-dates-empty { padding: 22px; border: 1px dashed #d5b4c6; color: var(--muted); background: #fff7fa; text-align: center; }
 

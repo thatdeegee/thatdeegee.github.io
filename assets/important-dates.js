@@ -21,6 +21,8 @@
   let busy = false;
   let unlocked = false;
   const formatter = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  const monthFormatter = new Intl.DateTimeFormat(undefined, { month: 'long' });
+  const weekdayFormatter = new Intl.DateTimeFormat(undefined, { weekday: 'short' });
 
   function status(message, error = false, element = byId('dates-status')) {
     element.textContent = message;
@@ -39,19 +41,70 @@
 
   function render() {
     list.replaceChildren();
-    for (const entry of [...entries].sort((a, b) => b.date.localeCompare(a.date))) {
-      const article = document.createElement('article');
-      article.className = 'important-date-card';
-      const time = document.createElement('time');
-      time.dateTime = entry.date;
-      time.textContent = formatter.format(new Date(entry.date + 'T12:00:00'));
-      const heading = document.createElement('h2');
+    const years = new Map();
+    const dates = [...entries].sort((a, b) => b.date.slice(0, 4).localeCompare(a.date.slice(0, 4)) || a.date.localeCompare(b.date));
+    let currentMonth = null;
+    let currentDay = null;
+    let monthList;
+    let occasions;
+    for (const entry of dates) {
+      const year = entry.date.slice(0, 4);
+      const month = entry.date.slice(0, 7);
+      const day = new Date(entry.date + 'T12:00:00');
+      if (!years.has(year)) {
+        const section = document.createElement('section');
+        section.className = 'datebook-year';
+        const heading = document.createElement('h2');
+        heading.className = 'datebook-year-heading';
+        heading.textContent = year;
+        const grid = document.createElement('div');
+        grid.className = 'datebook-months';
+        section.append(heading, grid);
+        list.append(section);
+        years.set(year, grid);
+      }
+      if (month !== currentMonth) {
+        currentMonth = month;
+        const panel = document.createElement('section');
+        panel.className = 'datebook-month';
+        const heading = document.createElement('h3');
+        heading.textContent = monthFormatter.format(day);
+        monthList = document.createElement('div');
+        monthList.className = 'datebook-days';
+        panel.append(heading, monthList);
+        years.get(year).append(panel);
+      }
+      if (entry.date !== currentDay) {
+        currentDay = entry.date;
+        const row = document.createElement('div');
+        row.className = 'datebook-day';
+        const time = document.createElement('time');
+        time.dateTime = entry.date;
+        time.setAttribute('aria-label', formatter.format(day));
+        const number = document.createElement('strong');
+        number.textContent = entry.date.slice(-2);
+        const weekday = document.createElement('span');
+        weekday.textContent = weekdayFormatter.format(day);
+        time.append(number, weekday);
+        occasions = document.createElement('div');
+        occasions.className = 'datebook-occasions';
+        row.append(time, occasions);
+        monthList.append(row);
+      }
+      const article = document.createElement('div');
+      article.className = 'datebook-occasion';
+      const heading = document.createElement('h4');
       heading.textContent = entry.title;
-      article.append(time, heading);
+      article.append(heading);
       if (entry.notes) {
+        const details = document.createElement('details');
+        details.className = 'datebook-notes';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Notes';
         const text = document.createElement('p');
         text.textContent = entry.notes;
-        article.append(text);
+        details.append(summary, text);
+        article.append(details);
       }
       if (unlocked) {
         const actions = document.createElement('div');
@@ -68,7 +121,7 @@
         }
         article.append(actions);
       }
-      list.append(article);
+      occasions.append(article);
     }
     if (!entries.length) {
       const empty = document.createElement('p');
